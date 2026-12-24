@@ -1,0 +1,26 @@
+{
+  "name": "frugal-testing-section-a",
+  "version": "1.0.0",
+  "description": "Frugal Testing AI-Native Software Engineer Intern Assignment - Section A (Q1, Q2, Q3)",
+  "type": "module",
+  "private": true,
+  "workspaces": [
+    "Q1-Canvas-Automation",
+    "Q2-API-Replay-Testing",
+    "Q3-Shadow-DOM"
+  ],
+  "scripts": {
+    "start:q1": "npm --workspace Q1-Canvas-Automation run start",
+    "start:q2": "npm --workspace Q2-API-Replay-Testing run start",
+    "start:q3": "npm --workspace Q3-Shadow-DOM run start",
+    "test:q1": "npm --workspace Q1-Canvas-Automation run test",
+    "test:q2": "npm --workspace Q2-API-Replay-Testing run test",
+    "test:q3": "npm --workspace Q3-Shadow-DOM run inspect",
+    "test:all": "npm run test:q1 && npm run test:q2 && npm run test:q3",
+    "install:browsers": "npx playwright install chromium"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "license": "ISC"
+}

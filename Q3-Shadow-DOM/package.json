@@ -1,0 +1,14 @@
+{
+  "name": "q3-shadow-dom",
+  "version": "1.0.0",
+  "description": "Q3: Sealed Closed-Boundary Shadow DOM Pathfinding & Accessibility Tree Refactoring",
+  "type": "module",
+  "scripts": {
+    "start": "node server.js",
+    "inspect": "node scripts/accessibility-inspection.js"
+  },
+  "dependencies": {
+    "express": "^5.1.0",
+    "playwright": "^1.52.0"
+  }
+}

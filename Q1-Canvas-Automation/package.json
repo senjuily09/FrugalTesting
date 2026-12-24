@@ -1,0 +1,15 @@
+{
+  "name": "q1-canvas-automation",
+  "version": "1.0.0",
+  "description": "Q1: Dynamic HTML5 Canvas State Drifts, Fibonacci WebSocket Latency & Asynchronous Race Interceptions",
+  "type": "module",
+  "scripts": {
+    "start": "node server/server.js",
+    "test": "node tests/canvas.spec.js"
+  },
+  "dependencies": {
+    "express": "^5.1.0",
+    "playwright": "^1.52.0",
+    "ws": "^8.18.2"
+  }
+}

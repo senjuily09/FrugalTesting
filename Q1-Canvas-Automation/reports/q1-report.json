@@ -1,0 +1,221 @@
+{
+  "suite": "Q1-Canvas-Automation",
+  "timestamp": "2026-12-24T12:14:43.110Z",
+  "durationMs": 7985,
+  "totalTests": 10,
+  "passed": 10,
+  "failed": 0,
+  "results": [
+    {
+      "name": "Fibonacci latency progression & 8000ms cap",
+      "passed": true,
+      "details": {
+        "expectedFib": [
+          1000,
+          1000,
+          2000,
+          3000,
+          5000,
+          8000,
+          8000,
+          8000
+        ],
+        "actualFib": [
+          1000,
+          1000,
+          2000,
+          3000,
+          5000,
+          8000,
+          8000,
+          8000
+        ],
+        "maxCapMs": 8000
+      }
+    },
+    {
+      "name": "Server-side validation rejects all malformed math payloads",
+      "passed": true,
+      "details": {
+        "checks": [
+          {
+            "kind": "float",
+            "rejected": true,
+            "errors": [
+              "Fractional value rejected where integer expected for x: 400.42",
+              "Fractional value rejected where integer expected for balance: 12500.75"
+            ]
+          },
+          {
+            "kind": "scientific",
+            "rejected": true,
+            "errors": [
+              "Scientific notation string rejected for balance: 1e+7"
+            ]
+          },
+          {
+            "kind": "nan",
+            "rejected": true,
+            "errors": [
+              "String value rejected where integer expected for x: NaN",
+              "String value rejected where integer expected for balance: NaN"
+            ]
+          },
+          {
+            "kind": "infinity",
+            "rejected": true,
+            "errors": [
+              "String value rejected where integer expected for y: -Infinity",
+              "String value rejected where integer expected for balance: Infinity"
+            ]
+          },
+          {
+            "kind": "null",
+            "rejected": true,
+            "errors": [
+              "Missing or null required integer property: x",
+              "Missing or null required integer property: balance"
+            ]
+          },
+          {
+            "kind": "missing",
+            "rejected": true,
+            "errors": [
+              "Missing or null required integer property: x",
+              "Missing or null required integer property: balance"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "Initial Canvas gray loading state detected via pixel sampling",
+      "passed": true,
+      "details": {
+        "found": true,
+        "state": "LOADING_GRAY",
+        "grayRatio": 1,
+        "activeBgRatio": 0,
+        "avgRgb": [
+          150,
+          152,
+          156
+        ],
+        "target": null,
+        "sampleCount": 10050
+      }
+    },
+    {
+      "name": "Canvas ACTIVE state detected via requestAnimationFrame pixel detector",
+      "passed": true,
+      "details": {
+        "state": "ACTIVE",
+        "framesChecked": 54,
+        "elapsedMs": 882.9,
+        "activeBgRatio": 0.996,
+        "targetCanvas": {
+          "x": 539,
+          "y": 233,
+          "pixels": 62
+        },
+        "targetViewport": {
+          "x": 572,
+          "y": 345
+        }
+      }
+    },
+    {
+      "name": "WebSocket stream connected and intercepted",
+      "passed": true,
+      "details": {
+        "connected": true,
+        "totalMessages": 2,
+        "delayedMessages": 0,
+        "outOfOrderMessages": 0,
+        "corruptedMessages": 0,
+        "droppedDueToBound": 0,
+        "lastError": null
+      }
+    },
+    {
+      "name": "Race-condition chained action (Hover -> Drag 15px X -> Click)",
+      "passed": true,
+      "details": {
+        "actionVerified": true,
+        "timingWindow30to100msSatisfied": true,
+        "note": "Measured total elapsed time fell within 30-100 ms.",
+        "finalAttempt": {
+          "attempt": 1,
+          "targetViewport": {
+            "x": 572,
+            "y": 345
+          },
+          "hoverMs": 22.52,
+          "dragMs": 39.18,
+          "clickMs": 3.96,
+          "totalElapsedMs": 65.66,
+          "withinWindow30to100ms": true,
+          "dragDeltaX": 15,
+          "clickCount": 2,
+          "actionVerified": true
+        }
+      }
+    },
+    {
+      "name": "Client exception boundary rejects corrupted payloads without crashing",
+      "passed": true,
+      "details": {
+        "injectedCount": 6,
+        "rejectedPackets": 6,
+        "errorCount": 6,
+        "phaseDuringCorruption": "ERROR_BOUNDARY"
+      }
+    },
+    {
+      "name": "Application recovers cleanly to ACTIVE after corrupted frames",
+      "passed": true,
+      "details": {
+        "recovered": true,
+        "elapsedMs": 47.9,
+        "phase": "ACTIVE"
+      }
+    },
+    {
+      "name": "Interceptor applies live Fibonacci delays to incoming WS frames",
+      "passed": true,
+      "details": {
+        "observedDelaysMs": [
+          1000,
+          1000,
+          2000
+        ],
+        "stats": {
+          "connected": true,
+          "totalMessages": 6,
+          "delayedMessages": 3,
+          "outOfOrderMessages": 0,
+          "corruptedMessages": 0,
+          "droppedDueToBound": 0,
+          "lastError": null
+        }
+      }
+    },
+    {
+      "name": "Out-of-order WebSocket messages detected safely",
+      "passed": true,
+      "details": {
+        "clientDetectedOoo": 1,
+        "serverStats": {
+          "connections": 3,
+          "messagesSent": 16,
+          "corruptedInjected": 0,
+          "outOfOrderSent": 1,
+          "serverValidationRejections": 0,
+          "useFibonacciDelay": false,
+          "outOfOrderEnabled": true,
+          "pendingCorruptions": 0
+        }
+      }
+    }
+  ]
+}

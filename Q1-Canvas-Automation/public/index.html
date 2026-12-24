@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Q1 – Dynamic HTML5 Canvas State Drifts &amp; Race Interceptions</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <h1>Q1: Real-Time HTML5 Canvas Stream</h1>
+      <p class="subtitle">Frugal Testing Section A &middot; Pixel-State Detection, Fibonacci Latency &amp; Boundary Validation</p>
+    </div>
+    <div id="state-badge" class="badge badge-loading">LOADING</div>
+  </header>
+
+  <main class="layout">
+    <section class="canvas-panel">
+      <div class="canvas-wrapper">
+        <canvas id="telemetry-canvas" width="800" height="450" aria-label="Live streaming telemetry canvas"></canvas>
+      </div>
+
+      <div id="exception-banner" class="exception-banner hidden" role="alert">
+        <strong>Structured Exception Boundary Triggered:</strong>
+        <span id="exception-message">Invalid payload quarantined.</span>
+      </div>
+
+      <div class="controls">
+        <button id="btn-corrupt-sci" type="button">Inject 1e+7</button>
+        <button id="btn-corrupt-float" type="button">Inject Float</button>
+        <button id="btn-corrupt-nan" type="button">Inject NaN</button>
+        <button id="btn-corrupt-inf" type="button">Inject Infinity</button>
+        <button id="btn-toggle-ooo" type="button">Toggle Out-of-Order</button>
+        <button id="btn-reset" type="button" class="btn-secondary">Reset</button>
+      </div>
+    </section>
+
+    <aside class="sidebar">
+      <div class="card">
+        <h2>Status Panel</h2>
+        <dl class="metrics">
+          <dt>App State</dt><dd id="stat-state">LOADING</dd>
+          <dt>WS Connection</dt><dd id="stat-ws">CONNECTING</dd>
+          <dt>Sequence ID</dt><dd id="stat-seq">0</dd>
+          <dt>Target (x, y)</dt><dd id="stat-coords">-- , --</dd>
+          <dt>Balance</dt><dd id="stat-balance">--</dd>
+          <dt>Hovered</dt><dd id="stat-hovered">false</dd>
+          <dt>Dragged Delta X</dt><dd id="stat-drag">0 px</dd>
+          <dt>Click Count</dt><dd id="stat-clicks">0</dd>
+          <dt>Valid Packets</dt><dd id="stat-valid">0</dd>
+          <dt>Rejected Packets</dt><dd id="stat-rejected">0</dd>
+          <dt>Out-of-Order</dt><dd id="stat-ooo">0</dd>
+          <dt>Last Delay (ms)</dt><dd id="stat-delay">0 ms</dd>
+        </dl>
+      </div>
+
+      <div class="card log-card">
+        <h2>Live Event Log</h2>
+        <ul id="event-log" class="event-log"></ul>
+      </div>
+    </aside>
+  </main>
+
+  <script type="module" src="canvas.js"></script>
+</body>
+</html>

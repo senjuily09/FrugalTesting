@@ -1,0 +1,77 @@
+{
+  "suite": "Q3-Shadow-DOM",
+  "timestamp": "2026-12-24T12:30:20.958Z",
+  "totalChecks": 6,
+  "passed": 6,
+  "failed": 0,
+  "checks": [
+    {
+      "name": "CSS class names randomize cryptographically on every page reload",
+      "passed": true,
+      "details": {
+        "load1": {
+          "portalClass": "portal_a9dc05a1",
+          "termClass": "term_558afc26",
+          "closedShellFoundInOpenParent": true,
+          "closedShadowRootAccessible": false,
+          "authBtnClass": "btn_04564620"
+        },
+        "load2": {
+          "portalClass": "portal_61177465",
+          "termClass": "term_1e0f29dd",
+          "closedShellFoundInOpenParent": true,
+          "closedShadowRootAccessible": false,
+          "authBtnClass": "btn_ba16eb04"
+        }
+      }
+    },
+    {
+      "name": "Standard DOM traversal cannot pierce closed Shadow DOM (shadowRoot === null)",
+      "passed": true,
+      "details": {
+        "closedShellFoundInOpenParent": true,
+        "closedShadowRootAccessible": false,
+        "explanation": "Expected behavior: attachShadow({ mode: \"closed\" }) seals element.shadowRoot from page JS."
+      }
+    },
+    {
+      "name": "Accessible role locator finds Authorize Mock Payment button & checks enabled state",
+      "passed": true,
+      "details": {
+        "role": "button",
+        "accessibleName": "Authorize Mock Payment",
+        "enabled": true
+      }
+    },
+    {
+      "name": "Accessible role locator confirms Emergency Wire Override is disabled",
+      "passed": true,
+      "details": {
+        "role": "button",
+        "accessibleName": "Emergency Wire Override",
+        "disabled": true
+      }
+    },
+    {
+      "name": "ARIA alert live region is exposed and readable",
+      "passed": true,
+      "details": {
+        "role": "alert",
+        "alertText": "Security Advisory: Verify target identity semantically before invoking authorization controls."
+      }
+    },
+    {
+      "name": "Semantic button interaction updates aria-live status region",
+      "passed": true,
+      "details": {
+        "statusText": "Status: Mock authorization recorded (1 simulated approvals)"
+      }
+    }
+  ],
+  "ariaSnapshot": "- region \"Enterprise Portal Shell\":\n  - heading \"Enterprise Portal (Root Open Shadow DOM)\" [level=2]\n  - paragraph:\n    - text: All inner component CSS class names regenerate cryptographically on every page reload (\n    - code: portal_61177465\n    - text: ).\n  - region \"Payment Terminal Component\":\n    - heading \"Payment Terminal (Open Shadow DOM)\" [level=2]\n    - text: \"Merchant:\"\n    - strong: Frugal Demo Corp\n    - text: \"Amount:\"\n    - strong: $100.00 (Mock)\n    - text: \"CSS Hash:\"\n    - code: term_1e0f29dd\n    - group \"Security Sandbox Layer\":\n      - heading \"Security Sandbox (Nested Open Shadow DOM)\" [level=3]\n      - alert: \"Security Advisory: Verify target identity semantically before invoking authorization controls.\"\n      - region \"Final Authorization Controls\":\n        - heading \"Authorization Panel (Open Shadow DOM)\" [level=4]\n        - paragraph: Simulated mock authorization control. No real financial transaction is executed.\n        - button \"Authorize Mock Payment\"\n        - button \"Emergency Wire Override\" [disabled]: Emergency Wire Override (Disabled)\n        - status: \"Status: Awaiting review (0 mock approvals)\"",
+  "limitations": [
+    "Standard page JavaScript cannot inspect closed Shadow DOM roots (el.shadowRoot === null).",
+    "Playwright exposes web-layer ARIA roles/names/states via CDP rather than raw OS-native nsIAccessible/UIA object pointers.",
+    "Do not fabricate internal accessibility metadata that the browser engine does not expose."
+  ]
+}

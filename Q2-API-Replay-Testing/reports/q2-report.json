@@ -1,0 +1,118 @@
+{
+  "suite": "Q2-API-Replay-Testing",
+  "timestamp": "2026-12-24T12:24:21.485Z",
+  "durationMs": 123,
+  "totalTests": 11,
+  "passed": 11,
+  "failed": 0,
+  "results": [
+    {
+      "name": "POST creates transaction with ID header, challenge token & server timestamp",
+      "passed": true,
+      "details": {
+        "status": 201,
+        "transactionId": "21a113b8-ae86-4a93-b298-b8d0805cea8b",
+        "serverTimestamp": "2026-12-24T12:24:21.423Z",
+        "challengeLength": 48
+      }
+    },
+    {
+      "name": "First signed PUT succeeds (HTTP 200) and computes hash chain",
+      "passed": true,
+      "details": {
+        "status": 200,
+        "transactionId": "21a113b8-ae86-4a93-b298-b8d0805cea8b",
+        "chainLength": 2,
+        "macPreview": "f71fa4d3d8c3...[REDACTED]"
+      }
+    },
+    {
+      "name": "Immediate replay PUT within 150ms rejected (HTTP 409)",
+      "passed": true,
+      "details": {
+        "status": 409,
+        "code": "DUPLICATE_SIGNATURE_REPLAY",
+        "replayDispatchElapsedMs": 0.3,
+        "totalFromFirstPutMs": 2.94,
+        "within150msWindow": true
+      }
+    },
+    {
+      "name": "GET /api/transactions/:id returns consistent chained state",
+      "passed": true,
+      "details": {
+        "status": 200,
+        "amount": 2750,
+        "historyLength": 2
+      }
+    },
+    {
+      "name": "Negative: Expired timestamp rejected (HTTP 401)",
+      "passed": true,
+      "details": {
+        "status": 401,
+        "error": "Expired or invalid microsecond timestamp"
+      }
+    },
+    {
+      "name": "Negative: Invalid HMAC-SHA512 signature rejected (HTTP 401)",
+      "passed": true,
+      "details": {
+        "status": 401,
+        "error": "Invalid HMAC-SHA512 signature"
+      }
+    },
+    {
+      "name": "Negative: Incorrect challenge token rejected (HTTP 401)",
+      "passed": true,
+      "details": {
+        "status": 401,
+        "error": "Invalid challenge token"
+      }
+    },
+    {
+      "name": "Negative: Missing auth headers rejected (HTTP 401)",
+      "passed": true,
+      "details": {
+        "status": 401,
+        "missing": [
+          "X-Frugal-Mac",
+          "X-Frugal-Timestamp",
+          "X-Frugal-Salt",
+          "X-Challenge-Token"
+        ]
+      }
+    },
+    {
+      "name": "Negative: Reused nonce/salt rejected (HTTP 409)",
+      "passed": true,
+      "details": {
+        "status": 409,
+        "code": "REUSED_NONCE_REPLAY"
+      }
+    },
+    {
+      "name": "Negative: Concurrent replay race allows exactly 1 success and rejects 4 (HTTP 409)",
+      "passed": true,
+      "details": {
+        "statuses": [
+          200,
+          409,
+          409,
+          409,
+          409
+        ],
+        "okCount": 1,
+        "conflictCount": 4
+      }
+    },
+    {
+      "name": "Negative: Malformed request body rejected (HTTP 400)",
+      "passed": true,
+      "details": {
+        "status": 400,
+        "error": "Malformed JSON payload"
+      }
+    }
+  ]
+}

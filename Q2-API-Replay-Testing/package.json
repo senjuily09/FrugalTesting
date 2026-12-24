@@ -1,0 +1,14 @@
+{
+  "name": "q2-api-replay-testing",
+  "version": "1.0.0",
+  "description": "Q2: Cryptographic Replay Testing (HMAC-SHA512), Stateful Nonces & Hash-Chain API Chaining",
+  "type": "module",
+  "scripts": {
+    "start": "node server/server.js",
+    "test": "node tests/replay.spec.js"
+  },
+  "dependencies": {
+    "axios": "^1.9.0",
+    "express": "^5.1.0"
+  }
+}
